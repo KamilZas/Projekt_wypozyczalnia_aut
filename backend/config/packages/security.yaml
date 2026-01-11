@@ -1,0 +1,34 @@
+security:
+  password_hashers:
+    App\Entity\User: 'auto'
+
+  providers:
+    app_user_provider:
+      entity:
+        class: App\Entity\User
+        property: email
+
+  firewalls:
+    dev:
+      pattern: ^/(_(profiler|wdt)|css|images|js)/
+      security: false
+
+    main:
+      lazy: true
+      provider: app_user_provider
+
+      json_login:
+        check_path: api_login
+        username_path: email
+        password_path: password
+
+      logout:
+        path: api_logout
+
+  access_control:
+    - { path: ^/api/admin, roles: ROLE_ADMIN }
+    - { path: ^/api/cars, roles: PUBLIC_ACCESS }
+    - { path: ^/api/me, roles: PUBLIC_ACCESS }
+    - { path: ^/api/login, roles: PUBLIC_ACCESS }
+    - { path: ^/api/register, roles: PUBLIC_ACCESS }
+    - { path: ^/api, roles: ROLE_USER }
